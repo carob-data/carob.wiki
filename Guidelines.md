@@ -2,9 +2,9 @@ Here are some preliminary guidelines for contributors:
 
 * All original data should be downloaded from a URI. Data that does not have a URI should be hosted somewhere. We can  host it on the [carob dataverse](https://dataverse.harvard.edu/dataverse/carob/).
 
-* Each original datasets gets its own script. The script file should be `<uri>.R`  where <`uri`> is a normalized URI (see example scripts). 
+* Each original datasets gets its own script. The script file should be `<uri>.R`  where <`uri`> is a normalized URI. 
 
-* Carob scripts download and re-organize the data and write the clean data.
+* Carob scripts download and re-organize the data and write the clean data. See [template.R](https://github.com/reagro/carob/blob/master/template.R) for the minimal structure.
 
 * Test your script with `carobiner::run_carob`. This function checks the variable names and controlled vocabulary used
 
