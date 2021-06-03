@@ -13,3 +13,5 @@ Here are some preliminary guidelines for contributors:
 * You should use standard variable names if available, and express all data in standard units. See the `.csv` files in the `terms` folder. 
 
 * R coding style: We rely as much as we can on base R, and try to keep packages dependencies low. While we may use some functions from e.g. `dplyr` and `stringr`, we otherwise avoid the tidyverse dialect. We do not use `%>%`. You can use `|>` but only sparingly, never use more than 2 in one statement.
+
+* This project is under active development. To stay current, you should frequently pull this repo, and update (at least daily) the `carobiner` and `agro` R packages.
