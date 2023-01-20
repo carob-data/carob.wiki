@@ -4,16 +4,25 @@ Here are some preliminary guidelines for contributors:
 
 * Each original datasets gets its own script. The script file should be `<uri>.R`  where <`uri`> is a normalized URI. 
 
-* Scripts and data are grouped by domain. Current groups are "fertilizer", "international maize trials", and "LSMS-ISA", with more to follow.
+* Scripts and data are grouped by domain. Current groups are "fertilizer", "international maize trials", "variety performance" and "LSMS-ISA", with more to follow.
 
-* Carob scripts download and re-organize the data and write the clean data. See [template.R](https://github.com/reagro/carob/blob/master/template.R) for the minimal structure.
+* Carob scripts download and re-organize the data and save the cleaned data. See [template.R](https://github.com/reagro/carob/blob/master/template.R) for the minimal structure.
 
-* Test your script with `carobiner::run_carob`. This function checks the variable names and controlled vocabulary used
-
-* Note that the data are organized by large groups (to be further developed).
+* Test your script with `carobiner::run_carob`. This function checks the variable names and controlled vocabulary used, among other things. Fix any errors or warnings.
 
 * You should use standard variable names if available, and express all data in standard units. See the `.csv` files in the `terms` folder. 
 
 * R coding style: We rely as much as we can on base R, and try to keep packages dependencies low. While we may use some functions from e.g. `dplyr` and `stringr`, we otherwise avoid the tidyverse dialect. We do not use `%>%`. You can use `|>` but only sparingly, never use more than 2 in one statement.
+
+* make sure that variables that should be numeric are not stored as text
+
+* check character variables for spelling variations (use `unique` and `table`) and standardize. You can use `carobiner::fix_name` in some cases.
+
+* store dates as text after first creating dates (`as.character(as.Date(x))`) so that they are in a standard format
+
+* It is expected that there is variation between data sets; they do not all have the same variables. But all records should have 
+   - crop name 
+   - crop yield
+   - location coordinates 
 
 * This project is under active development. To stay current, you should frequently pull this repo, and update (at least daily) the `carobiner` and `agro` R packages.
