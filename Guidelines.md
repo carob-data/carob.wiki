@@ -12,11 +12,16 @@ Here are some preliminary guidelines for contributors:
 
 * You should use standard variable names if available, and express all data in standard units. See the `.csv` files in the `terms` folder. 
 
-* R coding style: We rely as much as we can on base R, and try to keep packages dependencies low. While we may use some functions from e.g. `dplyr` and `stringr`, we otherwise avoid the tidyverse dialect. We do not use `%>%`. You can use `|>` but only sparingly, never use more than 2 in one statement.
-
-* make sure that variables that should be numeric are not stored as text
+* R coding style: 
+   - We rely as much as we can on base R, and try to keep dependencies low. 
+   - While we may use some functions from e.g. `dplyr` and `stringr`, we otherwise avoid the tidyverse dialect.
+   - To make it easy to debug code, avoid or sparingly use `|>`. Never use more than 2 in one statement.
+   - Avoid nesting function calls.
+   - Comment your code. Comments start are on the line above the code that is commented on (not on the same line)
 
 * check character variables for spelling variations (use `unique` and `table`) and standardize. You can use `carobiner::fix_name` in some cases.
+
+* make sure that variables that should be numeric are not stored as text
 
 * store dates as text after first creating dates (`as.character(as.Date(x))`) so that they are in a standard format
 
@@ -25,4 +30,4 @@ Here are some preliminary guidelines for contributors:
    - crop yield
    - location coordinates 
 
-* This project is under active development. To stay current, you should frequently pull this repo, and update (at least daily) the `carobiner` and `agro` R packages.
+* This project is under active development. To stay current, you should frequently pull this repo and update the `carobiner` package.
