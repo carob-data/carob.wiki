@@ -1,8 +1,8 @@
 Here are some preliminary guidelines for contributors:
 
-* All original data should be downloaded from a URI. Data that does not have a URI should be hosted somewhere. We can  host it on the [carob dataverse](https://dataverse.harvard.edu/dataverse/carob/). There are a exceptions for especially valuable datasets that cannot be (easily) downloaded directly.
+* All original data should be downloaded from a URI. Data that does not have a URI should be hosted somewhere. We can host it on the [carob dataverse](https://dataverse.harvard.edu/dataverse/carob/). We can make exceptions for especially valuable datasets that cannot be (easily) downloaded directly.
 
-* Each original datasets gets its own script. The script file should be `<uri>.R`  where <`uri`> is a normalized URI. 
+* Each original dataset gets its own script. The script file should be `<uri>.R`  where <`uri`> is a normalized URI. 
 
 * Scripts and data are grouped by domain. Current groups are "fertilizer", "international_maize_trials", "variety_performance" and "LSMS-ISA", with more to follow.
 
