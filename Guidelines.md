@@ -16,7 +16,7 @@ Here are some preliminary guidelines for contributors:
    - We rely as much as we can on base R, and try to keep dependencies low. 
    - While we may use some functions from e.g. `dplyr` and `stringr`, we otherwise avoid the tidyverse dialect.
    - To make it easy to debug code, avoid or sparingly use `|>`. Never use more than 2 in one statement.
-   - Avoid nesting function calls.
+   - Avoid nesting function calls. Never nest more than 2 function calls.
    - Comment your code. Comments start are on the line above the code that is commented on (not on the same line)
 
 * check character variables for spelling variations (use `unique` and `table`) and standardize. You can use `carobiner::fix_name` in some cases.
