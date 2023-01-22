@@ -4,7 +4,7 @@ Here are some preliminary guidelines for contributors:
 
 * Each original datasets gets its own script. The script file should be `<uri>.R`  where <`uri`> is a normalized URI. 
 
-* Scripts and data are grouped by domain. Current groups are "fertilizer", "international maize trials", "variety performance" and "LSMS-ISA", with more to follow.
+* Scripts and data are grouped by domain. Current groups are "fertilizer", "international_maize_trials", "variety_performance" and "LSMS-ISA", with more to follow.
 
 * Carob scripts download and re-organize the data and save the cleaned data. See [template.R](https://github.com/reagro/carob/blob/master/template.R) for the minimal structure.
 
