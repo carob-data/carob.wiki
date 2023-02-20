@@ -23,6 +23,8 @@ Here are some preliminary guidelines for contributors:
 
 * make sure that variables that should be numeric are not stored as text
 
+* some variables such as `crop` and `fertilizer_type` have controlled vocabularies that you need to use (or suggest adding additional terms). If there are multiple values (e.g. two crops or fertilizer types), separate these with a semi-colon and a space (`; `).
+
 * store dates as text after first creating dates (`as.character(as.Date(x))`) so that they are in a standard format
 
 * It is expected that there is variation between data sets; they do not all have the same variables. But all records should have 
