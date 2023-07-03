@@ -2,7 +2,7 @@ Here are some preliminary guidelines for contributors:
 
 * Anyone is welcome to contribute via a pull request. Before creating a pull request, make sure that your forked is synced, and that there are no conflicts.
 
-* To contribute to Carob you need to install the carobiner R package. You can do that with `remotes::install_github(“reagro/carobiner”)`
+* To contribute to Carob you need to install the carobiner R package. You can do that with `remotes::install_github("reagro/carobiner")`
 
 * All original data should be downloaded from a URI. Data that does not have a URI should be hosted somewhere. We can host it on the [carob dataverse](https://dataverse.harvard.edu/dataverse/carob/). We can make exceptions for especially valuable datasets that cannot be (easily) downloaded directly.
 
