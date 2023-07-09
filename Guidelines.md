@@ -21,7 +21,8 @@ Here are some preliminary guidelines for contributors:
    - While we may use some functions from e.g. `dplyr` and `stringr`, we otherwise avoid the tidyverse dialect.
    - To make it easy to read and debug code, avoid or sparingly use `|>`. Never use more than 2 in one statement.
    - Avoid nesting function calls. Do not nest more than 2 function calls.
-   - For example, instead of deeply nested `ifelse` calls, use `match` or `merge`
+   - For example, instead of nested `ifelse` calls, use `match` or `merge`
+   - When using `ifelse` do not use a default last condition for a known case (unless it is obvious). Instead, use `NA` as the default for all other, unexpected, conditions)
    - Comment your code. Comments start on the line above the code that is commented on (not on the same line)
 
 * check character variables for spelling variations (use `unique` and `table`) and standardize. You can use `carobiner::fix_name` in some cases.
