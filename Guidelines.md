@@ -16,6 +16,8 @@
 
 * Test your script. The last line in a script should always be `carobiner::write_files`. This function checks whether you are using the controlled vocabulary, among other things. Fix any errors or warnings to the extent possible (without guessing things you do not know or suppressing warnings). It is OK to leave some warnings if you believe they cannot be fixed by you (perhaps because the controlled vocabulary needs to be expanded). You can also use `carobiner::check_terms` to evaluate compliance with the standard.
 
+* If you think that there are terms missing in the standard, just add the new terms that you propose to your script and ignore the warning messages. An editor will look at your PR and decide whether the standard needs to be expanded or changed.
+
 * Apart from the standard variable names you also need to express all data in standard units. See the `.csv` files in the [terms](https://github.com/reagro/carob/tree/master/terms) folder; especially [records.csv](https://github.com/reagro/carob/blob/master/terms/records.csv). 
 
 * All experimental treatment variables need to be included. If you think that standard does not have the terms needed to capture the treatments, you can add one, and the editors will consider adding these to the standard as appropriate.
