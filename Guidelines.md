@@ -37,7 +37,7 @@
 
 * Some variables such as `crop` and `fertilizer_type` have controlled vocabularies that you need to use (or suggest adding additional terms). If there are multiple values (e.g. two crops or fertilizer types), separate these with a semi-colon (`;`). 
 
-* store dates as text after first creating dates (`as.character(as.Date(x))`) so that they are in a standard format. You can also store years (e.g., "2023" or year-months such as "2023-06" if that is all the available information.
+* Store dates as text after first creating dates (`as.character(as.Date(x))`) so that they are in a standard format. You can also store years (e.g., "2023" or year-months such as "2023-06" if that is all the available information.
 
 * It is expected that there is variation between data sets; they do not all have the same variables. But all records should have common variables such as country, crop, yield, longitude and latitude (even if some of their values are missing (`NA`))
 
