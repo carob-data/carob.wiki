@@ -18,11 +18,11 @@
 
 * The aim is to standardize all relevant variables in the original data. We generally omit variables that are measured in the field to compute a variable of interest, but are not of much interest themselves. For example, we include yield (kg/ha), but not the mass of a sample that was taken to estimate it.
  
-* If you think that there are terms (concepts) that are missing in the standard, just add the new terms that you propose to your script and ignore the warning messages. An editor will look at your PR and decide whether the standard needs to be expanded or changed.
+* We use the [terminag](https://github.com/reagro/terminag) standard. If you think that there are terms (concepts) that are missing in this standard, just add the new terms that you propose to your script and ignore the warning messages. An editor will look at your PR and decide whether the standard needs to be expanded or changed.
 
-* Apart from the standard variable names you also need to express all data in standard units. See the `.csv` files in the [terms](https://github.com/reagro/carob/tree/master/terms) folder; especially [records.csv](https://github.com/reagro/carob/blob/master/terms/records.csv). 
+* Apart from the standard variable names you also need to express all data in standard units. See the [terminag variables](https://github.com/reagro/terminag/tree/master/variables). 
 
-* All experimental treatment variables need to be included. If you think that standard does not have the terms needed to capture the treatments, you can add one, and the editors will consider adding these to the standard as appropriate.
+* All experimental treatment variables need to be included. These variables should also be specified at the dataset level under "treatment_vars"
 
 * R coding style: 
    - We rely as much as we can on base R to keep code simple and dependencies low. 
