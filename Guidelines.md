@@ -12,7 +12,7 @@
 
 * Scripts and data are grouped by domain. These groups include "fertilizer", "crop_cuts", "maize_trials", "rice_trials" and "wheat_trials", "survey" and "conservation_agriculture". There are additional requirements/checks for different groups. For example, the records in the "fertilizer" groups must have the variables that specify fertilizer application rates. Group membership can be somewhat arbitrary as they are partly overlapping. That is not a problem as the aggregated data may include records from multiple groups. 
 
-* Carob scripts download and re-organize the data, to make them compliant with the standard, and save the standardized data and relevant metadata on disk. See [template.R](https://github.com/reagro/carob/blob/master/template.R) for the general structure of such a script.
+* Carob scripts download and re-organize the data, to make them compliant with the standard, and save the standardized data and relevant metadata on disk. See [template.R](https://github.com/reagro/carob/blob/master/scripts/template.R) in the *scripts* folder for the general structure of such a script.
 
 * Test your script. The last line in a script should always be `carobiner::write_files`. This function checks whether you are using the controlled vocabulary, among other things. Fix any errors or warnings to the extent possible (without guessing things you do not know or suppressing warnings). It is OK to leave some warnings if you believe they cannot be fixed by you (perhaps because the controlled vocabulary needs to be expanded). You can also use `carobiner::check_terms` to evaluate compliance with the standard.
 
