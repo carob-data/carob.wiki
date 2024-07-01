@@ -4,9 +4,9 @@
 
 * To contribute to Carob you need to install the "carobiner" R package. You can do that with `remotes::install_github("reagro/carobiner")`. Update the package regularly.
 
-* All original data should be downloaded from a URI (uniform resource identifier) such as a DOI or HDL. For example `"doi:10.7910/DVN/UNLRGC"` is a valid URI. It is important to use this specific notation, do *not* use a https address such as `https://doi.org/10.7910/DVN/UNLRGC`.  
+* All original data should be downloaded from a URI (uniform resource identifier) such as a DOI or HDL. For example `"doi:10.7910/DVN/UNLRGC"` is a valid URI. It is important to use this specific notation, do *not* use a http address such as `https://doi.org/10.7910/DVN/UNLRGC`.  
 
-* Data that does not have a URI should be hosted somewhere. We can host it on the [carob dataverse](https://dataverse.harvard.edu/dataverse/carob/). We can make exceptions for especially valuable datasets that cannot be (easily) downloaded directly. 
+* Data that does not have a URI but does have a URL can also be used. Data that can not be downloaded from the Internet should be hosted somewhere. We can host it on the [carob dataverse](https://dataverse.harvard.edu/dataverse/carob/). We can make exceptions for especially valuable datasets that cannot be (easily) downloaded directly. 
 
 * Each original dataset gets its own script. The script file should be `<nuri>.R`  where <`nuri`> is a normalized URI. That is, a URI without a colon or slashes. You can create these with `carobiner::simple_uri`. For example,  `carobiner::simple_uri("doi:10.7910/DVN/UNLRGC")` returns `"doi_10.7910_DVN_UNLRGC"` and filename for the script should be `"doi_10.7910_DVN_UNLRGC.R"`
 
@@ -17,8 +17,10 @@
 * Test your script. The last line in a script should always be `carobiner::write_files`. This function checks whether you are using the controlled vocabulary, among other things. Fix any errors or warnings to the extent possible (without guessing things you do not know or suppressing warnings). It is OK to leave some warnings if you believe they cannot be fixed by you (perhaps because the controlled vocabulary needs to be expanded). You can also use `carobiner::check_terms` to evaluate compliance with the standard.
 
 * The aim is to standardize all relevant variables in the original data. We generally omit variables that are measured in the field to compute a variable of interest, but are not of much interest themselves. For example, we include yield (kg/ha), but not the mass of a sample that was taken to estimate it.
+
+* Before you start, consider what the data are about. With experimental data ask: "what are the treatments", "how are they captured", "what are the important response variables"? All treatments (factors) must be included as one or more standard variables. There is a variable called "treatment" that may have a combination of treatments (e.g., "NP", "PK", but they must also be specified in separate variables such as "N_fertilizer" and "P_fertilizer".   
  
-* We use the [terminag](https://github.com/reagro/terminag) standard. If you think that there are terms (concepts) that are missing in this standard, just add the new terms that you propose to your script and ignore the warning messages. An editor will look at your PR and decide whether the standard needs to be expanded or changed.
+* We use the [terminag](https://github.com/reagro/terminag) standard. If you think that there are terms (concepts) that are missing in this standard, just add the new terms that you propose to your script and ignore the warning messages. An editor will look at your pull-request (PR) and decide whether the standard needs to be expanded or changed.
 
 * Apart from the standard variable names you also need to express all data in standard units. See the [terminag variables](https://github.com/reagro/terminag/tree/master/variables). 
 
@@ -37,7 +39,7 @@
 
 * Make sure that variables that should be numeric are not stored as text
 
-* Some variables such as `crop` and `fertilizer_type` have controlled vocabularies that you need to use (or suggest adding additional terms). If there are multiple values (e.g. two crops or fertilizer types), separate these with a semi-colon (`;`). 
+* Some variables such as `country`, `crop`, and `fertilizer_type` have controlled vocabularies that you need to use (or suggest adding additional terms). If there are multiple values (e.g. two crops or fertilizer types), separate these with a semi-colon (`;`). 
 
 * Store dates as text after first creating dates (`as.character(as.Date(x))`) so that they are in a standard format. You can also store years (e.g., "2023" or year-months such as "2023-06" if that is all the available information.
 
