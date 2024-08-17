@@ -1,6 +1,6 @@
 ## Guidelines for contributors
 
-### Before you start coding 
+### Before you start
 
 * Anyone is welcome to contribute to *Carob*. It is not easy to standardize research data. Please try your best to follow the guidelines provided here. But we won't get angry if you make mistakes --- as long as you are willing to learn from them.
 
