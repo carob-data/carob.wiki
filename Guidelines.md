@@ -56,7 +56,7 @@
 * To make it easy to read and debug code, avoid or sparingly use `|>`. Never use more than 2 in one statement.
 * Avoid nesting function calls. Do not nest more than 2 function calls.
   For example, instead of nested `ifelse` calls, use `%in%`, `match` or `merge`
-* When using `ifelse` do not use a default last condition for a known case (unless it is obvious). Instead, use `NA` as the default for all other, unexpected, conditions)
+* When using `ifelse` do not use a default last condition for a known case (unless it is obvious). Instead, use `NA` as the default for all other, unexpected, conditions). Do not indent nested `ifelse` statements.
 * Comment your code. Document your assumptions. Document where you got numbers introduced in the script (e.g. from a publication) Comments start on the line above the code that is commented on (not on the same line)
 
 
