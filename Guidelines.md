@@ -22,6 +22,15 @@
 
 * Test your script. The last line in a script should always be `carobiner::write_files`. This function checks whether you are using the controlled vocabulary, among other things. Fix any errors or warnings to the extent possible (without guessing things you do not know or suppressing warnings). It is OK to leave some warnings if you believe they cannot be fixed by you (perhaps because the controlled vocabulary needs to be expanded). You can also use `carobiner::check_terms` to evaluate compliance with the standard.
 
+* All experimental treatment variables need to be included. These variables should also be specified at the dataset level under "treatment_vars"
+
+* It is expected that there is variation between data sets; they do not all have the same variables. But all records should have common variables such as country, crop, yield, longitude and latitude (even if some of their values are missing (`NA`))
+
+* Some variables such as `country`, `crop`, and `fertilizer_type` have controlled vocabularies that you need to use (or suggest adding additional terms). If there are multiple values (e.g. two crops or fertilizer types), separate these with a semi-colon (`;`). 
+
+* If a dataset is associated with a publication, you can often get important additional information from the Methods section (e.g. on location, fertilizer used, plant spacing). If you get values from a related publication, or because of your reasoning, document how aor where you got these values by adding comments in the script.
+
+
 
 ### URI 
 
@@ -38,21 +47,15 @@
 
 * Apart from the standard variable names you also need to express all data in standard units. See the [terminag variables](https://github.com/reagro/terminag/tree/master/variables). 
 
-* All experimental treatment variables need to be included. These variables should also be specified at the dataset level under "treatment_vars"
-
 * Check character variables for spelling variations (use `unique` and `table`) and standardize. You can use `carobiner::fix_name` in some cases.
 
 * Make sure that variables that should be numeric are not stored as text
 
-* Some variables such as `country`, `crop`, and `fertilizer_type` have controlled vocabularies that you need to use (or suggest adding additional terms). If there are multiple values (e.g. two crops or fertilizer types), separate these with a semi-colon (`;`). 
-
-* Store dates as text after first creating dates (`as.character(as.Date(x))`) so that they are in a standard format. You can also store years (e.g., "2023" or year-months such as "2023-06" if that is all the available information.
-
-* It is expected that there is variation between data sets; they do not all have the same variables. But all records should have common variables such as country, crop, yield, longitude and latitude (even if some of their values are missing (`NA`))
-
 * Do not guess values to make things work (e.g. because a value is required, or because it needs to match a vocabulary). Instead, submit the script with warnings/errors so that we can discuss the best way to handle these.
 
-* If a dataset is associated with a publication, you can often get important additional information from the Methods section (e.g. on location, fertilizer used, plant spacing). If you get values from a related publication, or because of your reasoning, document how aor where you got these values by adding comments in the script.
+
+
+* Store dates as text after first creating dates (`as.character(as.Date(x))`) so that they are in a standard format. You can also store years (e.g., "2023" or year-months such as "2023-06" if that is all the available information.
 
 
 ### R coding style
